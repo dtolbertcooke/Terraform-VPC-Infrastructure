@@ -185,4 +185,4 @@ jobs:
 
       # Apply terraform changes to build infrastructure
       - name: Terraform Apply
-        run: terraform apply -var="personal_ip=${{ secrets.PERSONAL_IP }}" -var="environment=${{ env.ENVIRONMENT }}" -auto-approve -lock=false
+        run: terraform apply -var="personal_ip=${{ secrets.PERSONAL_IP }}" -var="environment=${{ env.ENVIRONMENT }}" -auto-approve
