@@ -22,13 +22,14 @@ module "vpc" {
     local.public_network_acls.public_inbound_https,
     local.public_network_acls.public_inbound_http,
     local.public_network_acls.public_inbound_ssh,
-    local.public_network_acls.public_inbound_other
+    local.public_network_acls.public_inbound_other,
+    local.public_network_acls.public_inbound_ephemeral
   )
   public_outbound_acl_rules = local.public_network_acls.public_outbound_all
 
   # enable custom private NACL
   private_dedicated_network_acl = true
-  private_inbound_acl_rules     = concat(local.private_network_acls.private_inbound_all, local.private_network_acls.private_inbound_other)
+  private_inbound_acl_rules     = concat(local.private_network_acls.private_inbound_all, local.private_network_acls.private_inbound_other, local.private_network_acls.private_inbound_ephemeral)
   private_outbound_acl_rules    = local.private_network_acls.private_outbound_all
 
   # enable NAT Gateway
@@ -96,7 +97,7 @@ module "alb_sg" {
     {
       from_port   = 0
       to_port     = 0
-      protocol    = "tcp"
+      protocol    = "-1"
       description = "Allow all outbound traffic"
       cidr_blocks = "0.0.0.0/0"
     }
@@ -146,7 +147,7 @@ module "app_sg" {
     {
       from_port   = 0
       to_port     = 0
-      protocol    = "tcp"
+      protocol    = "-1"
       description = "Allow all outbound traffic"
       cidr_blocks = "0.0.0.0/0"
     }
@@ -220,7 +221,7 @@ module "db_sg" {
     {
       from_port   = 0
       to_port     = 0
-      protocol    = "tcp"
+      protocol    = "-1"
       description = "Allow all outbound traffic"
       cidr_blocks = "0.0.0.0/0"
     }
