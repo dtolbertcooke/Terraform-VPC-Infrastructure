@@ -34,6 +34,16 @@ locals {
         cidr_block  = var.personal_ip
       },
     ]
+    public_inbound_ephemeral = [{
+      description = "allow return traffic"
+      rule_number = 125
+      rule_action = "allow"
+      from_port   = 1024
+      to_port     = 65535
+      protocol    = "tcp"
+      cidr_block  = "0.0.0.0/0"
+      },
+    ]
     public_inbound_other = [
       {
         description = "deny all other inbound traffic"
@@ -41,7 +51,7 @@ locals {
         rule_action = "deny"
         from_port   = 0
         to_port     = 0
-        protocol    = "tcp"
+        protocol    = "-1"
         cidr_block  = "0.0.0.0/0"
       }
     ]
@@ -52,7 +62,7 @@ locals {
         rule_action = "allow"
         from_port   = 0
         to_port     = 0
-        protocol    = "tcp"
+        protocol    = "-1"
         cidr_block  = "0.0.0.0/0"
       }
     ]
@@ -66,10 +76,20 @@ locals {
         rule_action = "allow"
         from_port   = 0
         to_port     = 0
-        protocol    = "tcp"
+        protocol    = "-1"
         cidr_block  = var.vpc_cidr
       }
     ],
+    private_inbound_ephemeral = [{
+      description = "allow return traffic"
+      rule_number = 105
+      rule_action = "allow"
+      from_port   = 1024
+      to_port     = 65535
+      protocol    = "tcp"
+      cidr_block  = "0.0.0.0/0"
+      },
+    ]
     private_inbound_other = [
       {
         description = "deny all other inbound traffic"
@@ -77,7 +97,7 @@ locals {
         rule_action = "deny"
         from_port   = 0
         to_port     = 0
-        protocol    = "tcp"
+        protocol    = "-1"
         cidr_block  = "0.0.0.0/0"
       }
     ],
@@ -88,7 +108,7 @@ locals {
         rule_action = "allow"
         from_port   = 0
         to_port     = 0
-        protocol    = "tcp"
+        protocol    = "-1"
         cidr_block  = "0.0.0.0/0"
       }
     ]
