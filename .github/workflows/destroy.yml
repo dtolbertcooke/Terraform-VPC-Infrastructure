@@ -43,8 +43,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/github-oidc-role-${{ env.ENVIRONMENT }}
           aws-region: ${{ github.event.inputs.region }}
 
       # Fetch backend config from SSM
@@ -53,11 +52,9 @@ jobs:
       - name: Fetch Backend Config from SSM
         run: |
           STATE_BUCKET=$(aws ssm get-parameter --name "/tf/global-backend/state-bucket" --query "Parameter.Value" --output text --region ${{ github.event.inputs.region }})
-          STATE_TABLE=$(aws ssm get-parameter --name "/tf/global-backend/state-table" --query "Parameter.Value" --output text --region ${{ github.event.inputs.region }})
           REGION=$(aws ssm get-parameter --name "/tf/global-backend/region" --query "Parameter.Value" --output text --region ${{ github.event.inputs.region }})
 
           echo "STATE_BUCKET=$STATE_BUCKET" >> $GITHUB_ENV
-          echo "STATE_TABLE=$STATE_TABLE" >> $GITHUB_ENV
           echo "REGION=$REGION" >> $GITHUB_ENV
 
           echo "TF_VAR_state_bucket_name=$STATE_BUCKET" >> $GITHUB_ENV
@@ -66,8 +63,8 @@ jobs:
           bucket         = "$STATE_BUCKET"
           key            = "$ENVIRONMENT/terraform.tfstate"
           region         = "$REGION"
-          dynamodb_table = "$STATE_TABLE"
           encrypt        = true
+          use_lockfile   = true
           EOF
 
       # install terraform

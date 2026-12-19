@@ -1,6 +1,12 @@
 variable "personal_ip" {
-  description = "What is your personal IP address for SSH access"
+  description = "What is your personal IP address for SSH access, e.g. 203.0.113.10/32"
   type        = string
+
+  validation {
+    condition     = can(cidrhost(var.personal_ip, 0))
+    error_message = "personal_ip must be a CIDR block like 203.0.113.10/32."
+  }
+
 }
 variable "region" {
   description = "AWS region to deploy resources"
