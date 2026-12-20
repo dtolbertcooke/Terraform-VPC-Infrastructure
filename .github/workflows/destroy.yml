@@ -61,7 +61,7 @@ jobs:
 
           cat > $ENVIRONMENT.hcl <<EOF
           bucket         = "$STATE_BUCKET"
-          key            = "$ENVIRONMENT/terraform.tfstate"
+          key            = "vpc-project/$ENVIRONMENT/terraform.tfstate"
           region         = "$REGION"
           encrypt        = true
           use_lockfile   = true
@@ -79,4 +79,4 @@ jobs:
 
       # destroy vpc/subnets/SG/etc. config
       - name: Terraform Destroy (Environment)
-        run: terraform destroy -var="personal_ip=${{ secrets.PERSONAL_IP }}" -var="environment=${{ env.ENVIRONMENT }}" -auto-approve -lock=false
+        run: terraform destroy -var="personal_ip=${{ secrets.PERSONAL_IP }}" -var="environment=${{ env.ENVIRONMENT }}" -auto-approve

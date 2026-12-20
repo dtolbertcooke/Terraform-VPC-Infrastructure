@@ -95,7 +95,7 @@ jobs:
 
           cat > ${{ env.ENVIRONMENT }}.hcl <<EOF
           bucket         = "$STATE_BUCKET"
-          key            = "${{ env.ENVIRONMENT }}/terraform.tfstate"
+          key            = "vpc-project/${{ env.ENVIRONMENT }}/terraform.tfstate"
           region         = "$REGION"
           encrypt        = true
           use_lockfile   = true
@@ -169,7 +169,7 @@ jobs:
 
           cat > ${{ env.ENVIRONMENT }}.hcl <<EOF
           bucket         = "$STATE_BUCKET"
-          key            = "${{ env.ENVIRONMENT }}/terraform.tfstate"
+          key            = "vpc-project/${{ env.ENVIRONMENT }}/terraform.tfstate"
           region         = "$REGION"
           encrypt        = true
           use_lockfile   = true
